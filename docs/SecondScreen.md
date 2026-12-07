@@ -180,3 +180,70 @@ UsbFfs tcp:5902 tcp:5902
 | 双击 | 键盘 | 无动作（防冲突） |
 | 双击 | 副屏 | 关闭副屏 |
 | **长按 ≥800ms** | 任意 | **在电脑上自动拉起副屏服务** |
+
+---
+
+## 13. 镜像真实桌面（RDP → X11 → noVNC 桥）
+
+目标：手机上看到**当前 GNOME 桌面**，并且整块按比例装进屏幕。
+
+### 为什么不用手机端 RDP 客户端
+
+试过 aFreeRDP：能连（`fannis/123456`），但它的分辨率只有 4 个预设（1280x1024 / 1440x900 / 1920x1080 / 1920x1200），
+且**只会「填满并裁切」**，1920×1080 铺到 2340×1080 上会裁掉上下。没有 fit/缩放选项。
+书签库 `bookmarks.db` 还被 `encrypted_db_key` 加密，无法直接改。
+
+### 采用桥接方案
+
+```
+GNOME 会话 ──RDP:3389──▶ xfreerdp3（跑在电脑上）
+                              │ 渲染成 X11 窗口
+                              ▼
+                          Xvfb :2 ──x11vnc──▶ noVNC(resize=scale) ──adb reverse──▶ 手机
+```
+
+- 缩放由 **noVNC 的 `resize=scale`** 负责 → 整块桌面等比缩进屏幕，不再裁切
+- 鼠标/键盘经 noVNC → xfreerdp → GNOME，操作是通的
+- 全部由 `second-screen.sh start` 拉起，systemd 用户服务开机自启
+
+### 关键命令
+
+```bash
+second-screen.sh start   # Xvfb + openbox + xfreerdp3 + x11vnc + websockify
+second-screen.sh stop
+```
+
+`start` 内部：
+
+```bash
+Xvfb :2 -screen 0 1600x900x24 &
+DISPLAY=:2 openbox &
+DISPLAY=:2 xfreerdp3 /v:127.0.0.1:3389 /u:fannis /p:123456 /cert:ignore \
+    /size:1600x900 /clipboard &
+x11vnc -display :2 -rfbport 5902 -forever -shared -nopw &
+websockify --web /usr/share/novnc 6080 localhost:5902 &
+```
+
+手机端 URL 必须是 `resize=scale`（不是 `resize=remote`，后者会去改远端分辨率导致放大裁切）：
+
+```
+http://127.0.0.1:6080/vnc.html?autoconnect=1&resize=scale&reconnect=1
+```
+
+### RDP 服务端配置（一次性）
+
+```bash
+grdctl rdp set-tls-cert  <cert>; grdctl rdp set-tls-key <key>
+grdctl rdp set-auth-methods credentials
+grdctl rdp set-credentials fannis 123456
+grdctl rdp disable-view-only
+grdctl rdp enable
+```
+
+### 实测
+
+```
+systemctl --user is-active mi9-second-screen.service → active
+Xvfb OK / x11vnc OK / noVNC OK / RDP→X11 桥 OK
+手机画面：整块桌面等比缩入 2340x1080，无裁切
+```

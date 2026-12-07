@@ -24,13 +24,30 @@ start() {
   websockify --web /usr/share/novnc $PORT_WEB localhost:$PORT_VNC > $DIR/websockify.log 2>&1 &
   sleep 1
   DISPLAY=$DISP xsetroot -solid '#1E2430'
+  # 副屏默认放一个终端，避免空屏
+  if command -v xterm >/dev/null 2>&1; then
+    DISPLAY=$DISP xterm -bg '#101820' -fg '#7EE787' -geometry 100x28+40+40 -title '副屏终端' >/dev/null 2>&1 &
+  fi
   echo "副屏已启动"
   echo "  虚拟显示器 $DISP ${GEOM}"
+  mirror_real_desktop
   echo "  在这块屏跑程序: DISPLAY=$DISP <命令>"
   usb
 }
 
+# 把真实 GNOME 桌面通过本机 RDP 渲染到副屏（缩放交给 noVNC）
+mirror_real_desktop() {
+  command -v xfreerdp3 >/dev/null 2>&1 || return 0
+  pkill -f "[x]freerdp3 /v:127" 2>/dev/null
+  sleep 1
+  DISPLAY=$DISP nohup xfreerdp3 /v:127.0.0.1:3389 /u:fannis /p:123456 \
+      /cert:ignore /size:1600x900 /dynamic-resolution /clipboard \
+      > $DIR/rdp-client.log 2>&1 &
+  echo "  真实桌面已镜像到副屏（RDP→X11→noVNC）"
+}
+
 stop() {
+  pkill -f "[x]freerdp3 /v:127" 2>/dev/null
   pkill -f "websockify --web" 2>/dev/null
   pkill -x x11vnc 2>/dev/null; pkill -x openbox 2>/dev/null; pkill -x Xvfb 2>/dev/null
   echo "副屏已停止"
