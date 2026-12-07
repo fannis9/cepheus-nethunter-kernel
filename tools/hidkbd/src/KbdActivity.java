@@ -120,7 +120,7 @@ public class KbdActivity extends Activity {
 
         setContentView(root);
         String err = Hid.open();
-        if (err == null) status.setText("HID 就绪 · 点按键向电脑打字");
+        if (err == null) status.setText("HID 就绪 · 先点 Ctrl/Alt/Shift 再按字母 = 组合键");
         else { status.setText(err); status.setTextColor(0xFFFF6B6B); }
     }
 
@@ -206,7 +206,11 @@ public class KbdActivity extends Activity {
         int mod = shift | ctrl | alt;
         if (caps != 0 && code >= 0x04 && code <= 0x1d) mod ^= Hid.MOD_SHIFT;
         Hid.key(mod, code);
-        if (shift != 0) { shift = 0; repaint(); }
+        // 修饰键为一次性：作用完就释放，方便连续做不同组合
+        if (shift != 0 || ctrl != 0 || alt != 0) {
+            shift = 0; ctrl = 0; alt = 0;
+            repaint();
+        }
     }
 
     private void repaint() {
