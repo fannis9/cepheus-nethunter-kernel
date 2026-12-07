@@ -168,4 +168,7 @@ magiskboot repack <原版 boot.img> new-boot.img
 |---|---|
 | `tools/nhlocale/` | NetHunter 中文界面方案（RRO 覆盖层 + Xposed 兜底） |
 | `docs/NHLocale.md` | 汉化方案完整说明：为什么不能重打包、两层架构、7 个坑、构建与回滚 |
+| `tools/hidkbd/` | 手机当 USB 键盘（横屏全屏键盘 App + AI 键开关） |
+| `docs/HIDKeyboard.md` | 键盘方案说明：与 USB Arsenal 的区别、usb-mode.sh、验证记录 |
+
 | `docs/项目全流程总结.md` | 从解锁到内核发布的全程记录 |
