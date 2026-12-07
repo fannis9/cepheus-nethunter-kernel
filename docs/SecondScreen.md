@@ -1,3 +1,9 @@
+> ⚠️ **本方案已于 2026-12-07 移除**
+>
+> 手机端 App（`com.nhlocale.secondscreen`）、aFreeRDP、电脑端 systemd 服务、
+> Xvfb/x11vnc/noVNC 进程与 GNOME RDP 共享均已停用并清理。
+> 本文档仅作为技术存档保留（方案设计、踩坑、验证记录）。
+
 # 手机当电脑副屏（USB 直连）
 
 双击 AI 键 → 手机打开「副屏」App → 显示电脑的第二个虚拟桌面。
