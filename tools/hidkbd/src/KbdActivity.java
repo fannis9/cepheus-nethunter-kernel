@@ -13,8 +13,8 @@ import android.widget.TextView;
 
 /** 横屏全键位键盘：震动 + 按下变色 + 组合键 + 功能键配色 */
 public class KbdActivity extends Activity {
-    private TextView status, btnShift, btnCtrl, btnAlt, btnCaps;
-    private int shift = 0, ctrl = 0, alt = 0, caps = 0;
+    private TextView status, btnShift, btnCtrl, btnAlt, btnGui, btnCaps;
+    private int shift = 0, ctrl = 0, alt = 0, gui = 0, caps = 0;
 
     // 配色
     private static final int C_BG   = 0xFF0E1218;
@@ -85,6 +85,7 @@ public class KbdActivity extends Activity {
 
         btnCtrl = addKey(r5, "Ctrl", -3, C_MOD, 1.3f, 0);
         btnAlt  = addKey(r5, "Alt",  -4, C_MOD, 1.1f, 0);
+        btnGui  = addKey(r5, "⊞",    -6, C_MOD, 1.1f, 0);
         addKey(r5, "Esc", 0x29, C_ESC, 1.1f, 0);
         addKey(r5, "←", 0x50, C_SYM, 0.9f, 0);
         addKey(r5, "↑", 0x52, C_SYM, 0.9f, 0);
@@ -145,6 +146,7 @@ public class KbdActivity extends Activity {
         if (code == -2)      setBg(t, shift != 0 ? C_MOD_ON : C_MOD);
         else if (code == -3) setBg(t, ctrl  != 0 ? C_MOD_ON : C_MOD);
         else if (code == -4) setBg(t, alt   != 0 ? C_MOD_ON : C_MOD);
+        else if (code == -6) setBg(t, gui   != 0 ? C_MOD_ON : C_MOD);
         else if (code == -1) setBg(t, caps  != 0 ? C_MOD_ON : C_MOD);
         else                 setBg(t, color);
     }
@@ -169,12 +171,13 @@ public class KbdActivity extends Activity {
         if (code == -2) { shift = shift == 0 ? Hid.MOD_SHIFT : 0; repaint(); return; }
         if (code == -3) { ctrl  = ctrl  == 0 ? Hid.MOD_CTRL  : 0; repaint(); return; }
         if (code == -4) { alt   = alt   == 0 ? Hid.MOD_ALT   : 0; repaint(); return; }
-        int mod = shift | ctrl | alt;
+        if (code == -6) { gui   = gui   == 0 ? Hid.MOD_GUI   : 0; repaint(); return; }
+        int mod = shift | ctrl | alt | gui;
         if (caps != 0 && code >= 0x04 && code <= 0x1d) mod ^= Hid.MOD_SHIFT;
         Hid.key(mod, code);
         // 修饰键为一次性：作用完就释放，方便连续做不同组合
-        if (shift != 0 || ctrl != 0 || alt != 0) {
-            shift = 0; ctrl = 0; alt = 0;
+        if (shift != 0 || ctrl != 0 || alt != 0 || gui != 0) {
+            shift = 0; ctrl = 0; alt = 0; gui = 0;
             repaint();
         }
     }
@@ -183,10 +186,12 @@ public class KbdActivity extends Activity {
         if (btnShift != null) btnShift.setTextColor(shift != 0 ? C_ACC : C_TXT);
         if (btnCtrl != null)  btnCtrl.setTextColor(ctrl != 0 ? C_ACC : C_TXT);
         if (btnAlt != null)   btnAlt.setTextColor(alt != 0 ? C_ACC : C_TXT);
+        if (btnGui != null)   btnGui.setTextColor(gui != 0 ? C_ACC : C_TXT);
         if (btnCaps != null)  btnCaps.setTextColor(caps != 0 ? C_ACC : C_TXT);
         if (btnShift != null) setBg(btnShift, shift != 0 ? C_MOD_ON : C_MOD);
         if (btnCtrl != null)  setBg(btnCtrl,  ctrl  != 0 ? C_MOD_ON : C_MOD);
         if (btnAlt != null)   setBg(btnAlt,   alt   != 0 ? C_MOD_ON : C_MOD);
+        if (btnGui != null)   setBg(btnGui,   gui   != 0 ? C_MOD_ON : C_MOD);
         if (btnCaps != null)  setBg(btnCaps,  caps  != 0 ? C_MOD_ON : C_MOD);
     }
 

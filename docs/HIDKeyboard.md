@@ -204,3 +204,25 @@ Ctrl Alt Esc ← ↑ ↓ → [空格]  退出
 ```
 
 修饰键仍是一次性粘滞（亮紫 → 按字母 → 自动熄灭），Shift/Ctrl/Alt 互不干扰，Caps 为开关式。
+
+---
+
+## 14. v2.3：补上 Win（Super）键
+
+底行修饰键原来是 `Ctrl / Alt / Esc`，缺 Win 键。新增 **⊞**（HID `MOD_GUI = 0x08`，Linux 侧为 `LEFTMETA`）：
+
+```
+Ctrl  Alt  ⊞  Esc  ← ↑ ↓ →  [空格]  退出
+```
+
+- 与 Shift/Ctrl/Alt 一样是**一次性粘滞**：点亮 → 下一个键带 Super → 自动松开
+- 激活时底色由深紫变亮紫
+
+验证（点 ⊞ 再按字母，电脑侧抓 `/dev/input/event21`）：
+
+```
+code=125 (LEFTMETA/Win) value=1
+code=31  (s)            value=1
+code=125 (LEFTMETA/Win) value=0
+code=31  (s)            value=0
+```
