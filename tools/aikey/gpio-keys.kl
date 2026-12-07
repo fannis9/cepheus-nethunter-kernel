@@ -1,0 +1,5 @@
+# Mi 9 (cepheus) gpio-keys
+# AI 键已由 DTBO 改码为 720 (原 0x2b1)
+key 114   VOLUME_UP
+key 115   VOLUME_DOWN
+key 720   F1

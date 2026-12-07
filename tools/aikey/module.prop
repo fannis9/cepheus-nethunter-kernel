@@ -1,0 +1,6 @@
+id=nh_aikey
+name=NetHunter AI 键扩展接口
+version=v1.0
+versionCode=1
+author=local
+description=AI 键（已由 DTBO 重映射为 keycode 720）→ 执行 /data/adb/nh_aikey/action.sh
