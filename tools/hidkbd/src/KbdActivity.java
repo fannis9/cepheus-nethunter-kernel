@@ -2,10 +2,7 @@ package com.nhlocale.hidkbd;
 
 import android.app.Activity;
 import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -18,7 +15,6 @@ import android.widget.TextView;
 public class KbdActivity extends Activity {
     private TextView status, btnShift, btnCtrl, btnAlt, btnCaps;
     private int shift = 0, ctrl = 0, alt = 0, caps = 0;
-    private Vibrator vib;
 
     // 配色
     private static final int C_BG   = 0xFF0E1218;
@@ -51,23 +47,11 @@ public class KbdActivity extends Activity {
             {"z",0x1d,0},{"x",0x1b,0},{"c",0x06,0},{"v",0x19,0},{"b",0x05,0},
             {"n",0x11,0},{"m",0x10,0},{",",0x36,0},{".",0x37,0},{"/",0x38,0}};
 
-    /** 组合键：label, modifier, keycode */
-    private static final Object[][] COMBOS = {
-            {"Ctrl+C", Hid.MOD_CTRL, 0x06},
-            {"Ctrl+V", Hid.MOD_CTRL, 0x19},
-            {"Ctrl+X", Hid.MOD_CTRL, 0x1b},
-            {"Ctrl+Z", Hid.MOD_CTRL, 0x1d},
-            {"Ctrl+A", Hid.MOD_CTRL, 0x04},
-            {"Ctrl+S", Hid.MOD_CTRL, 0x16},
-            {"Ctrl+F", Hid.MOD_CTRL, 0x09},
-            {"Alt+Tab", Hid.MOD_ALT, 0x2b},
-            {"Win+R", Hid.MOD_GUI, 0x15},
-            {"C+S+Esc", Hid.MOD_CTRL | Hid.MOD_SHIFT, 0x29}};
+
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        vib = (Vibrator) getSystemService(VIBRATOR_SERVICE);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -83,20 +67,20 @@ public class KbdActivity extends Activity {
         root.addView(status, new LinearLayout.LayoutParams(-1, dp(18)));
 
         LinearLayout r1 = row(root, 1f), r2 = row(root, 1f), r3 = row(root, 1f),
-                     r4 = row(root, 1f), r5 = row(root, 1f), r6 = row(root, 0.85f);
+                     r4 = row(root, 1f), r5 = row(root, 1f);
 
-        for (Object[] k : ROW1) addKey(r1, (String) k[0], (Integer) k[1], C_NUM, 1f, 0);
+        for (Object[] k : ROW1) addKey(r1, (String) k[0], (Integer) k[1], C_NUM, 1f, 1);
         addKey(r1, "⌫", 0x2a, C_DEL, 1.4f, 0);
 
         addKey(r2, "Tab", 0x2b, C_SYM, 1.3f, 0);
-        for (Object[] k : ROW2) addKey(r2, (String) k[0], (Integer) k[1], C_LET, 1f, 0);
+        for (Object[] k : ROW2) addKey(r2, (String) k[0], (Integer) k[1], C_LET, 1f, 1);
 
         btnCaps = addKey(r3, "Caps", -1, C_MOD, 1.4f, 0);
-        for (Object[] k : ROW3) addKey(r3, (String) k[0], (Integer) k[1], C_LET, 1f, 0);
+        for (Object[] k : ROW3) addKey(r3, (String) k[0], (Integer) k[1], C_LET, 1f, 1);
         addKey(r3, "⏎", 0x28, C_ENT, 1.6f, 0);
 
         btnShift = addKey(r4, "Shift", -2, C_MOD, 1.7f, 0);
-        for (Object[] k : ROW4) addKey(r4, (String) k[0], (Integer) k[1], C_LET, 1f, 0);
+        for (Object[] k : ROW4) addKey(r4, (String) k[0], (Integer) k[1], C_LET, 1f, 1);
         btnShift = addKey(r4, "Shift", -2, C_MOD, 1.7f, 0);
 
         btnCtrl = addKey(r5, "Ctrl", -3, C_MOD, 1.3f, 0);
@@ -109,14 +93,6 @@ public class KbdActivity extends Activity {
         addKey(r5, "␣", 0x2c, C_LET, 4f, 0);
         addKey(r5, "退出", -5, C_QUIT, 1.4f, 0);
 
-        for (Object[] c : COMBOS) {
-            final int mod = (Integer) c[1], code = (Integer) c[2];
-            TextView t = addKey(r6, (String) c[0], 0, C_COMBO, 1f, 0);
-            t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-            t.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { Hid.key(mod, code); }
-            });
-        }
 
         setContentView(root);
         String err = Hid.open();
@@ -132,11 +108,12 @@ public class KbdActivity extends Activity {
     }
 
     private TextView addKey(LinearLayout row, String label, final int code, final int color,
-                            float weight, int unused) {
+                            float weight, int big) {
         final TextView t = new TextView(this);
         t.setText(label);
         t.setTextColor(C_TXT);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, big != 0 ? 24 : 15);
+        if (big != 0) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         t.setGravity(Gravity.CENTER);
         setBg(t, color);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, weight);
@@ -150,7 +127,6 @@ public class KbdActivity extends Activity {
             public boolean onTouch(View v, MotionEvent e) {
                 if (e.getAction() == MotionEvent.ACTION_DOWN) {
                     setBg(t, lighten(color));
-                    buzz();
                 } else if (e.getAction() == MotionEvent.ACTION_UP
                         || e.getAction() == MotionEvent.ACTION_CANCEL) {
                     restoreBg(t, code, color);
@@ -185,16 +161,6 @@ public class KbdActivity extends Activity {
         int g = Math.min(255, ((c >> 8) & 0xFF) + 60);
         int b = Math.min(255, (c & 0xFF) + 60);
         return 0xFF000000 | (r << 16) | (g << 8) | b;
-    }
-
-    private void buzz() {
-        try {
-            if (vib == null || !vib.hasVibrator()) return;
-            if (Build.VERSION.SDK_INT >= 26)
-                vib.vibrate(VibrationEffect.createOneShot(12, 90));
-            else
-                vib.vibrate(12);
-        } catch (Throwable ignore) {}
     }
 
     private void onKey(int code, int color) {
