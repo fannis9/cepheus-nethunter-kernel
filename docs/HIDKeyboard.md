@@ -114,3 +114,41 @@ lsusb 18d1:4ee7: 两个接口
 - 切到 HID 后 adb **不会断**（功能项是追加的），所以随时能 `usb-mode.sh adb` 切回来
 - 若 adb 因故掉了：AI 键仍能触发（Magisk 模块开机运行），按一下即可关闭键盘并恢复
 - 首次使用需给 `com.nhlocale.hidkbd` 授予 root（已写入 `magisk.db` policies，policy=2）
+
+---
+
+## 8. v2 增强（震动 / 变色 / 组合键 / 配色）
+
+| 特性 | 实现 |
+|---|---|
+| **震动反馈** | 每次按下 `Vibrator.vibrate(VibrationEffect.createOneShot(12, 90))`（API26+），失败静默 |
+| **按下变色** | `OnTouchListener` 在 `ACTION_DOWN` 时把背景调亮 60，`ACTION_UP/CANCEL` 还原 |
+| **组合键** | 底部一行 10 个：Ctrl+C/V/X/Z/A/S/F、Alt+Tab、Win+R、Ctrl+Shift+Esc；一次报告同时带修饰位与键码 |
+| **功能键配色** | 见下表 |
+
+## 9. 配色表
+
+| 区域 | 颜色 | 值 |
+|---|---|---|
+| 数字行 | 深灰蓝 | `#1B2331` |
+| 字母 | 深灰 | `#262F3D` |
+| 符号（Tab/方向键） | 灰蓝 | `#2B3546` |
+| 修饰键（Shift/Ctrl/Alt/Caps） | 紫 | `#3A2F55`（激活 `#7C5CFF`） |
+| Enter | 蓝 | `#2F6FEB` |
+| 退格 | 暗红 | `#7A3B3B` |
+| Esc | 琥珀 | `#8A5A1E` |
+| 组合键行 | 青绿 | `#1F5C4D` |
+| 退出 | 红 | `#C24B4B` |
+
+## 10. 组合键验证
+
+点手机的 `Ctrl+A`，电脑侧抓到（`/dev/input/event21`）：
+
+```
+code=29 (LEFTCTRL) value=1
+code=30 (a)        value=1
+code=29 (LEFTCTRL) value=0
+code=30 (a)        value=0
+```
+
+修饰位与键码在**同一条 8 字节报告**里发出，因此是真正的组合键而不是先后两次按键。
