@@ -1,0 +1,261 @@
+diff --git a/block/mq-deadline.c b/block/mq-deadline.c
+index 390386554..1379f8df2 100644
+--- a/block/mq-deadline.c
++++ b/block/mq-deadline.c
+@@ -197,7 +197,6 @@ static inline int deadline_check_fifo(struct deadline_data *dd, int ddir)
+  */
+ static struct request *__dd_dispatch_request(struct deadline_data *dd)
+ {
+-	struct deadline_data *dd = hctx->queue->elevator->elevator_data;
+ 	struct request *rq;
+ 	bool reads, writes;
+ 	int data_dir;
+diff --git a/drivers/net/wireless/ath/ath9k/htc_drv_init.c b/drivers/net/wireless/ath/ath9k/htc_drv_init.c
+index 9fcdda6f7..b3b36d8e0 100644
+--- a/drivers/net/wireless/ath/ath9k/htc_drv_init.c
++++ b/drivers/net/wireless/ath/ath9k/htc_drv_init.c
+@@ -134,7 +134,7 @@ static inline int ath9k_htc_connect_svc(struct ath9k_htc_priv *priv,
+ 	req.ep_callbacks.rx = ath9k_htc_rxep;
+ 	req.ep_callbacks.tx = tx;
+ 
+-	return htc_connect_service(priv->htc, &req, ep_id);
++	return htc_ath9k_connect_service(priv->htc, &req, ep_id);
+ }
+ 
+ static int ath9k_init_htc_services(struct ath9k_htc_priv *priv, u16 devid,
+diff --git a/drivers/net/wireless/ath/ath9k/htc_drv_main.c b/drivers/net/wireless/ath/ath9k/htc_drv_main.c
+index 7d670a71b..234c3ab2d 100644
+--- a/drivers/net/wireless/ath/ath9k/htc_drv_main.c
++++ b/drivers/net/wireless/ath/ath9k/htc_drv_main.c
+@@ -226,7 +226,7 @@ void ath9k_htc_reset(struct ath9k_htc_priv *priv)
+ 	WMI_CMD_BUF(WMI_SET_MODE_CMDID, &htc_mode);
+ 
+ 	WMI_CMD(WMI_ENABLE_INTR_CMDID);
+-	htc_start(priv->htc);
++	htc_ath9k_start(priv->htc);
+ 	ath9k_htc_vif_reconfig(priv);
+ 	ieee80211_wake_queues(priv->hw);
+ 
+@@ -302,7 +302,7 @@ static int ath9k_htc_set_channel(struct ath9k_htc_priv *priv,
+ 	if (ret)
+ 		goto err;
+ 
+-	htc_start(priv->htc);
++	htc_ath9k_start(priv->htc);
+ 
+ 	if (!test_bit(ATH_OP_SCANNING, &common->op_flags) &&
+ 	    !(hw->conf.flags & IEEE80211_CONF_OFFCHANNEL))
+@@ -955,7 +955,7 @@ static int ath9k_htc_start(struct ieee80211_hw *hw)
+ 			"Failed to update capability in target\n");
+ 
+ 	clear_bit(ATH_OP_INVALID, &common->op_flags);
+-	htc_start(priv->htc);
++	htc_ath9k_start(priv->htc);
+ 
+ 	spin_lock_bh(&priv->tx.tx_lock);
+ 	priv->tx.flags &= ~ATH9K_HTC_OP_TX_QUEUES_STOP;
+diff --git a/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c b/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c
+index 3bb1bcb0d..2f18e1347 100644
+--- a/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c
++++ b/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c
+@@ -543,7 +543,7 @@ void ath9k_htc_tx_drain(struct ath9k_htc_priv *priv)
+ 	 * Ensure that all pending TX frames are flushed,
+ 	 * and that the TX completion/failed tasklets is killed.
+ 	 */
+-	htc_stop(priv->htc);
++	htc_ath9k_stop(priv->htc);
+ 	tasklet_kill(&priv->wmi->wmi_event_tasklet);
+ 	tasklet_kill(&priv->tx_failed_tasklet);
+ 
+diff --git a/drivers/net/wireless/ath/ath9k/htc_hst.c b/drivers/net/wireless/ath/ath9k/htc_hst.c
+index d5e5f9cf4..08eaaad66 100644
+--- a/drivers/net/wireless/ath/ath9k/htc_hst.c
++++ b/drivers/net/wireless/ath/ath9k/htc_hst.c
+@@ -240,7 +240,7 @@ int htc_init(struct htc_target *target)
+ 	return htc_setup_complete(target);
+ }
+ 
+-int htc_connect_service(struct htc_target *target,
++int htc_ath9k_connect_service(struct htc_target *target,
+ 		     struct htc_service_connreq *service_connreq,
+ 		     enum htc_endpoint_id *conn_rsp_epid)
+ {
+@@ -318,12 +318,12 @@ int htc_send_epid(struct htc_target *target, struct sk_buff *skb,
+ 	return htc_issue_send(target, skb, skb->len, 0, epid);
+ }
+ 
+-void htc_stop(struct htc_target *target)
++void htc_ath9k_stop(struct htc_target *target)
+ {
+ 	target->hif->stop(target->hif_dev);
+ }
+ 
+-void htc_start(struct htc_target *target)
++void htc_ath9k_start(struct htc_target *target)
+ {
+ 	target->hif->start(target->hif_dev);
+ }
+diff --git a/drivers/net/wireless/ath/ath9k/htc_hst.h b/drivers/net/wireless/ath/ath9k/htc_hst.h
+index 06474ccc7..a99549636 100644
+--- a/drivers/net/wireless/ath/ath9k/htc_hst.h
++++ b/drivers/net/wireless/ath/ath9k/htc_hst.h
+@@ -203,14 +203,14 @@ struct htc_comp_msg {
+ } __packed;
+ 
+ int htc_init(struct htc_target *target);
+-int htc_connect_service(struct htc_target *target,
++int htc_ath9k_connect_service(struct htc_target *target,
+ 			  struct htc_service_connreq *service_connreq,
+ 			  enum htc_endpoint_id *conn_rsp_eid);
+ int htc_send(struct htc_target *target, struct sk_buff *skb);
+ int htc_send_epid(struct htc_target *target, struct sk_buff *skb,
+ 		  enum htc_endpoint_id epid);
+-void htc_stop(struct htc_target *target);
+-void htc_start(struct htc_target *target);
++void htc_ath9k_stop(struct htc_target *target);
++void htc_ath9k_start(struct htc_target *target);
+ void htc_sta_drain(struct htc_target *target, u8 idx);
+ 
+ void ath9k_htc_rx_msg(struct htc_target *htc_handle,
+diff --git a/drivers/net/wireless/ath/ath9k/wmi.c b/drivers/net/wireless/ath/ath9k/wmi.c
+index 6a161cb12..e6e283d17 100644
+--- a/drivers/net/wireless/ath/ath9k/wmi.c
++++ b/drivers/net/wireless/ath/ath9k/wmi.c
+@@ -269,7 +269,7 @@ int ath9k_wmi_connect(struct htc_target *htc, struct wmi *wmi,
+ 	connect.ep_callbacks.rx = ath9k_wmi_ctrl_rx;
+ 	connect.service_id = WMI_CONTROL_SVC;
+ 
+-	ret = htc_connect_service(htc, &connect, &wmi->ctrl_epid);
++	ret = htc_ath9k_connect_service(htc, &connect, &wmi->ctrl_epid);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/net/wireless/realtek/Kconfig b/drivers/net/wireless/realtek/Kconfig
+index 8a8ba2003..3fe346293 100644
+--- a/drivers/net/wireless/realtek/Kconfig
++++ b/drivers/net/wireless/realtek/Kconfig
+@@ -14,5 +14,6 @@ if WLAN_VENDOR_REALTEK
+ source "drivers/net/wireless/realtek/rtl818x/Kconfig"
+ source "drivers/net/wireless/realtek/rtlwifi/Kconfig"
+ source "drivers/net/wireless/realtek/rtl8xxxu/Kconfig"
++source "drivers/net/wireless/realtek/rtl8812au/Kconfig"
+ 
+ endif # WLAN_VENDOR_REALTEK
+diff --git a/drivers/net/wireless/realtek/Makefile b/drivers/net/wireless/realtek/Makefile
+index 9c78deb5e..dd5408e7c 100644
+--- a/drivers/net/wireless/realtek/Makefile
++++ b/drivers/net/wireless/realtek/Makefile
+@@ -6,4 +6,5 @@ obj-$(CONFIG_RTL8180)		+= rtl818x/
+ obj-$(CONFIG_RTL8187)		+= rtl818x/
+ obj-$(CONFIG_RTLWIFI)		+= rtlwifi/
+ obj-$(CONFIG_RTL8XXXU)		+= rtl8xxxu/
++obj-$(CONFIG_88XXAU)		+= rtl8812au/
+ 
+diff --git a/kernel/Makefile b/kernel/Makefile
+index bf5d378a0..45a7a1752 100644
+--- a/kernel/Makefile
++++ b/kernel/Makefile
+@@ -122,7 +122,7 @@ obj-$(CONFIG_HAS_IOMEM) += memremap.o
+ $(obj)/configs.o: $(obj)/config_data.h
+ 
+ targets += config_data.gz
+-$(obj)/config_data.gz: arch/arm64/configs/raphael-vts_defconfig FORCE
++$(obj)/config_data.gz: $(KCONFIG_CONFIG) FORCE
+ 	$(call if_changed,gzip)
+ 
+       filechk_ikconfiggz = (echo "static const char kernel_config_data[] __used = MAGIC_START"; cat $< | scripts/basic/bin2c; echo "MAGIC_END;")
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 2e7e43dca..2f3da79be 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -235,6 +235,8 @@ unsigned int sched_capacity_margin_down_boosted[NR_CPUS] = {
+ unsigned int sysctl_sched_min_task_util_for_boost = 51;
+ /* 0.68ms default for 20ms window size scaled to 1024 */
+ unsigned int sysctl_sched_min_task_util_for_colocation = 35;
++unsigned int sysctl_sched_conservative_pl;
++unsigned int sysctl_sched_many_wakeup_threshold = 1000;
+ #endif
+ 
+ static inline void update_load_add(struct load_weight *lw, unsigned long inc)
+@@ -9476,7 +9478,7 @@ static int detach_tasks(struct lb_env *env)
+ next:
+ 		trace_sched_load_balance_skip_tasks(env->src_cpu, env->dst_cpu,
+ 				env->src_grp_type, p->pid, load, task_util(p),
+-				cpumask_bits(&p->cpus_ptr)[0], env->flags );
++				cpumask_bits(p->cpus_ptr)[0], env->flags );
+ 		list_move(&p->se.group_node, tasks);
+ 	}
+ 
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index 3d4fe97cd..da0e6f8da 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -58,6 +58,7 @@ extern unsigned int sched_capacity_margin_up_boosted[NR_CPUS];
+ extern unsigned int sched_capacity_margin_down_boosted[NR_CPUS];
+ 
+ #ifdef CONFIG_SCHED_WALT
++extern cpumask_t asym_cap_sibling_cpus;
+ extern unsigned int sched_ravg_window;
+ extern unsigned int walt_cpu_util_freq_divisor;
+ 
+diff --git a/kernel/sched/walt.c b/kernel/sched/walt.c
+index cbde19040..90a842777 100644
+--- a/kernel/sched/walt.c
++++ b/kernel/sched/walt.c
+@@ -53,6 +53,7 @@ u64 walt_load_reported_window;
+ 
+ static struct irq_work walt_cpufreq_irq_work;
+ static struct irq_work walt_migration_irq_work;
++cpumask_t asym_cap_sibling_cpus = CPU_MASK_NONE;
+ 
+ u64 sched_ktime_clock(void)
+ {
+@@ -2300,6 +2301,7 @@ void update_cluster_topology(void)
+ {
+ 	struct cpumask cpus = *cpu_possible_mask;
+ 	const struct cpumask *cluster_cpus;
++	struct sched_cluster *cluster;
+ 	struct list_head new_head;
+ 	int i;
+ 
+@@ -2320,6 +2322,13 @@ void update_cluster_topology(void)
+ 	 */
+ 	move_list(&cluster_head, &new_head, false);
+ 	update_all_clusters_stats();
++	for_each_sched_cluster(cluster) {
++		if (cpumask_weight(&cluster->cpus) == 1)
++			cpumask_or(&asym_cap_sibling_cpus,
++				   &asym_cap_sibling_cpus, &cluster->cpus);
++	}
++	if (cpumask_weight(&asym_cap_sibling_cpus) == 1)
++		cpumask_clear(&asym_cap_sibling_cpus);
+ }
+ 
+ struct sched_cluster init_cluster = {
+diff --git a/kernel/sched/walt.h b/kernel/sched/walt.h
+index a500d280d..d0d21a4a8 100644
+--- a/kernel/sched/walt.h
++++ b/kernel/sched/walt.h
+@@ -42,6 +42,7 @@ extern unsigned int max_possible_freq;
+ extern unsigned int sched_major_task_runtime;
+ extern unsigned int __read_mostly sched_init_task_load_windows;
+ extern unsigned int __read_mostly sched_load_granule;
++extern cpumask_t asym_cap_sibling_cpus;
+ 
+ extern struct mutex cluster_lock;
+ extern rwlock_t related_thread_group_lock;
+diff --git a/lib/lz4/lz4_decompress.c b/lib/lz4/lz4_decompress.c
+index 494f44f96..a08d8d763 100644
+--- a/lib/lz4/lz4_decompress.c
++++ b/lib/lz4/lz4_decompress.c
+@@ -1120,8 +1120,8 @@ EXPORT_SYMBOL(LZ4_decompress_safe);
+ EXPORT_SYMBOL(LZ4_decompress_safe_partial);
+ EXPORT_SYMBOL(LZ4_setStreamDecode);
+ EXPORT_SYMBOL(LZ4_decompress_safe_continue);
+-EXPORT_SYMBOL(LZ4_armv8_decompress_safe);
+-EXPORT_SYMBOL(LZ4_armv8_decompress_safe_partial);
++EXPORT_SYMBOL(LZ4_arm64_decompress_safe);
++EXPORT_SYMBOL(LZ4_arm64_decompress_safe_partial);
+ 
+ MODULE_LICENSE("Dual BSD/GPL");
+ MODULE_DESCRIPTION("LZ4 decompressor");
