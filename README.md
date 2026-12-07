@@ -152,3 +152,10 @@ magiskboot repack <原版 boot.img> new-boot.img
 内核改动遵循 **GPL-2.0**（与 Linux 内核一致）。
 `rtl8812au` 驱动来自 [aircrack-ng/rtl8812au](https://github.com/aircrack-ng/rtl8812au)，遵循其原始许可（GPL-2.0）。
 本项目仅用于自有设备的研究与测试。
+
+
+---
+
+## 项目全流程
+
+完整的开发历程、踩坑记录与数据表见 [docs/项目全流程总结.md](docs/项目全流程总结.md)。
