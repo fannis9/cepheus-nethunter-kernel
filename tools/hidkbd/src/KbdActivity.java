@@ -91,8 +91,7 @@ public class KbdActivity extends Activity {
         addKey(r5, "↑", 0x52, C_SYM, 0.9f, 0);
         addKey(r5, "↓", 0x51, C_SYM, 0.9f, 0);
         addKey(r5, "→", 0x4f, C_SYM, 0.9f, 0);
-        addKey(r5, "␣", 0x2c, C_LET, 4f, 0);
-        addKey(r5, "退出", -5, C_QUIT, 1.4f, 0);
+        addKey(r5, "␣", 0x2c, C_LET, 5.4f, 0);
 
 
         setContentView(root);

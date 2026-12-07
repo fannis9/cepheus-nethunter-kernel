@@ -226,3 +226,23 @@ code=31  (s)            value=1
 code=125 (LEFTMETA/Win) value=0
 code=31  (s)            value=0
 ```
+
+---
+
+## 15. v2.4：去掉退出键
+
+底行红色「退出」按钮移除，空格键加宽（权重 4 → 5.4）补满整行：
+
+```
+Ctrl  Alt  ⊞  Esc  ← ↑ ↓ →  [————空格————]
+```
+
+退出方式：系统**返回手势 / 返回键**。`onBackPressed()` → `finish()` → `onDestroy()` 里执行
+`usb-mode.sh adb`，USB 自动切回 ADB 模式。
+
+实测：
+
+```
+按返回键 → mCurrentFocus=app.lawnchair（已退出）
+         → usb-mode.sh status: 当前模式 adb，HID 未启用
+```
