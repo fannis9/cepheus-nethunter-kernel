@@ -1,0 +1,362 @@
+AdvancedOptions	高级选项
+BasicTools	基础工具
+CanSpeed	CAN 速率
+CandumpFormat	CanDump 格式
+CustomCommand	自定义命令
+LocalLoopback	本地回环
+LongPress	🟧 = 长按编辑命令
+MainMenu	主菜单
+MaintainChrootInTerminal	添加元包
+Refresh	刷新 USB
+SeparateLine	分隔线
+StartAddress	起始地址
+UDSimConfigFile	UDSim 配置文件
+VinInfo	VIN 信息
+about_carsenal	关于 CARsenal
+about_wearhunter	关于 WearHunter
+adb_input	ADB 输入
+adb_install	ADB 安装
+adb_shell_cmd_hint	ADB Shell 命令
+add_command	添加命令
+add_lauchner_btn_command	命令：
+add_lauchner_btn_label	标签：
+admin	UAC 绕过
+attack_launched	攻击已发起！
+audio_about_module	关于模块
+audio_audio_control	音频控制
+audio_clear_logs	清除日志
+audio_permission_denied_cannot_start_playback	音频权限被拒绝，无法开始播放。
+audio_service_not_bound	服务未绑定，请重试。
+audio_service_not_connected	服务尚未连接，请稍候。
+audio_settings	音频设置
+auto_start	开机自启
+autorunningscripts	NetHunter：自动运行启动脚本
+badusb_label	BadUSB 中间人攻击
+baudspeed	波特率
+bdfproxy_cfg	BDFProxy 配置文件。
+boot_notification_channel_description	开机服务通知
+bootanimation_path_not_found	未找到开机动画路径
+bt_smd	蓝牙 SMD
+bt_spoof	伪造蓝牙适配器的地址、类别和名称。
+bt_tools	暴力枚举蓝牙设备地址、ping 并发现其服务。
+btn_adb_forward_adbhub	转发 adb-hub
+btn_adb_kill	结束 ADB 服务
+btn_adb_start	启动 ADB 服务
+btn_adbd_start	启动 ADBD
+btn_adbd_stop	停止 ADBD
+btn_buffering	缓冲中…
+btn_enter_keyevent	发送按键事件
+btn_open_nhapp	启动 NHApp
+btn_open_nhterm	启动 NHTerm
+btn_run_as_root_adb	以 root 运行
+btn_starting	正在启动…
+btn_stopping	正在停止…
+btn_waiting	等待中…
+btn_write_text	写入文本
+can_advanced_options	高级选项
+can_canusb_desc	通过 usb-can 转储和发送信号，使用你的 CAN 分析仪 USB。
+can_caribou_desc	一款友好的汽车安全探索工具。
+can_description	配置 CAN 接口并解析 VIN 识别码。
+can_elm327_relay_configuration	ELM327 中继配置
+can_hide_advanced_options	隐藏高级选项
+can_hide_configuration	隐藏配置
+can_hide_services	隐藏服务
+can_msf_desc	使用 Metasploit 汽车模块！
+can_no_options_for_module	此模块没有可用选项。
+changeMAC	修改 MAC
+change_path	更改路径
+checkingforchroot	正在检查 chroot：
+chickenoutbutton	算了
+choose_language	键盘布局
+chroot_manager_add_metapackage	添加元包
+chrootmgr_download_latest	下载最新 Kali chroot
+chrootmgr_install_from_local_storage	从本地存储安装
+clear_text_end_icon_content_description	清除文本
+common_open_on_phone	在手机上打开
+common_signin_button_text	登录
+common_signin_button_text_long	使用 Google 登录
+copying_new_files	正在复制新文件…
+currentmac	当前 MAC：
+customMAC	自定义 MAC
+deletingforroom	正在删除以腾出下载空间…
+descriptiontext	从官方镜像下载最新 Kali chroot
+drawer_closed	抽屉已关闭
+drawer_opened	抽屉已打开
+drawertitleaudio	音频管理器
+drawertitlebadusb	BadUSB 中间人攻击
+drawertitlebt	蓝牙武器库
+drawertitlecheckupdate	检查应用更新
+drawertitlecreatechroot	Kali Chroot 管理器
+drawertitlecustomcommands	自定义命令
+drawertitleduckhunter	DuckHunter HID
+drawertitleeviltwin	邪恶双胞胎
+drawertitlehid	HID 攻击
+drawertitlekaliservices	Kali 服务
+drawertitlemacchanger	MAC 修改器
+drawertitlempc	Metasploit 载荷生成器
+drawertitlenfc	NFC 武器库
+drawertitlenmap	Nmap 扫描
+drawertitlepineapple	Pineapple 连接器
+drawertitleusbarsenal	USB 武器库
+drawertitlevncmanager	KeX 管理器
+drawertitlewps	WPS 攻击
+duckhunter_conversion_failed	转换失败。
+elmrelay	ELM327 中继配置
+enable_karma	启用 karma
+eviltwin_setup_title	邪恶双胞胎设置
+execute_attack	执行攻击
+existingchrootfound	发现已存在的 Kali chroot 目录！
+exposed_dropdown_menu_content_description	显示下拉菜单
+extract_chroot	正在解压并部署 Chroot…（约 5–10 分钟）
+extractinganddeploying	正在解压和部署
+get_external_ip	获取外网 IP
+gps_bluetooth_device_hint	蓝牙接口
+gps_current_satellites_hint	当前卫星数
+gps_settings	GPS 设置
+gps_wlan_interface_hint	无线接口
+hometitle	系统信息
+hostapd_private_key	私钥密码
+inject_characteristics	注入特征
+inject_settings	注入设置
+input_buffer_headroom	缓冲区余量
+input_target_latency	目标延迟
+installing_notice	正在安装 Chroot…
+installkalichrootbutton	安装 Kali Chroot
+interface_select	选择一个接口：
+kaliservices_howto_runServiceOnBoot	若要在 Kali Chroot 启动后自动启动该服务，
+kernel_android	Android：
+kernel_codename	代号：
+kernel_custom_codename	选择设备
+kernel_device	设备：
+kernel_device_codename	设备代号
+kernel_device_details	设备详情
+kernel_flash_kernel	刷入内核
+kernel_select_kernel_to_flash	选择要刷入的内核
+launch_kali_menu	在终端启动 Kali 菜单
+launch_kali_shell	在终端启动 Kali Shell
+launch_kismet	启动 Kismet
+launch_kismet_nhterm	在 NH 终端启动 Kismet
+launch_wifite	启动 Wifite
+legacychrootnegbutton	忽略当前的
+legacychroottitle	发现旧版 chroot！
+loading_dot_dot_dot	加载中…
+loading_service	正在加载服务状态
+loading_wait	正在加载，请稍候…
+macchanger_current_hostname	当前主机名：
+macchanger_select	选择 macchanger 模式：
+macchanger_set_hostname	设置主机名
+adb_shell	ADB Shell
+advancedOptionsSwitchText	高级选项
+btn_adb_setprop	设置 adb TCP 端口属性
+btn_adb_tcpip	ADB TCP/IP
+customcommands_full_path_db_restore	要恢复的数据库文件完整路径：
+customcommands_full_path_db_save	要保存数据库的完整路径：
+download_latest_kali_chroot_from_official_image2	从官方镜像下载最新 Kali chroot
+downloadfailscheck	校验下载文件时出错，请重试。
+full_path_of_the_db_file_from_where_you_want_to_restore2	要恢复的数据库文件完整路径：
+full_path_to_where_you_want_to_save_the_database	要保存数据库的完整路径：
+icon_content_description	对话框图标
+kaliservices_full_path_restore_db	要恢复的数据库文件完整路径：
+kaliservices_full_path_save_db	要保存数据库的完整路径：
+karma_loud	karma 大声模式
+list_of_available_folders	可用文件夹列表：
+long_press_to_manage_a_command_dont_forget_to_backup_use_double_quotes_if_needed	长按管理命令，记得备份！需要时使用双引号。
+mana_bettercap_description	通过 Mana-toolkit 把流量转发到 bettercap 代理
+mana_dhcpd	Mana 使用的 dhcpd 配置文件。
+mana_dnsspoof	Mana 使用的 dnsspoof 配置文件。
+mana_hostapd_wpe_certs	生成证书（仅首次）
+mana_nat_full	Mana 全量 NAT 与 SSL 拦截脚本。
+mana_nat_simple	Mana 仅 NAT 脚本。
+mana_nat_simple_bdf	Mana 全量 NAT + BDFProxy HTTP 转发到 8080 端口。
+moduleInfo	基于 dront78 的 PulseDroid
+module_name	NetHunter 音频
+modules_available_modules	可用模块
+modules_path	模块路径
+mpc_generateHTTP	生成到 HTTP
+mpc_generateSDCARD	生成到 SD 卡
+mpc_ip_address	IP 地址：
+mpc_payload	载荷选项：
+mpc_port	端口：
+mpc_type	类型：
+msfautomotive	MSF 汽车模块
+nethunter_busybox_detect	Busybox 版本
+nethunter_current_interfaces	网络接口
+nethunter_external_ip	外部 IP
+nethunter_full_path_db_restore	要恢复的数据库文件完整路径：
+nethunter_full_path_restoredb	要恢复的数据库文件完整路径：
+nethunter_full_path_save_db	要保存数据库的完整路径：
+nethunter_full_path_savedb	要保存数据库的完整路径：
+nethunter_hid_detect	HID 接口
+nethunter_kernelver_detect	内核版本
+nethunter_system_information	系统信息
+nethunter_terminal_detect	NetHunter 终端状态
+new_app_build_detected	检测到新的应用构建：
+nmap_all	启用系统版本探测、脚本扫描与路由跟踪
+nmap_dontrandomize	不随机化端口扫描
+nmap_fastmode	快速模式（较少端口）
+nmap_hostdiscovery_ping	Ping 扫描
+nmap_ipv6	启用 IPv6
+nmap_osdetectenable	启用系统探测
+nmap_scan_technique	扫描技术
+nmap_servicedetect	服务/版本探测
+nmap_timing_template	时序模板
+nmap_udpscan	UDP 扫描
+nokalichrootfound	未找到 Kali chroot 目录。
+not_set	未设置
+not_supported	不支持
+not_yet_installed	尚未安装！
+objects_to_inject	要注入的对象
+password_toggle_content_description	显示密码
+payload_select	请选择
+pineapple_cidr	Pineapple CIDR
+pineapple_gateway	Pineapple 网关/管理界面 IP
+pineapple_ip	客户端 IP
+pineapple_port	Pineapple Nano 管理端口
+pineapple_start_OTG	建立连接
+pineapple_stop_OTG	断开连接
+pineapple_transproxy	把 80/443 转发到 8080/8083
+play_error	播放错误：
+playback_service_label	PulseDroid 播放
+problemdeletingoldfile	删除旧文件出错。
+ps_payload_url	载荷 URL
+randomMAC	随机 MAC
+reallyremovechroot	确实要删除 chroot 吗？
+rebootbutton	重启并删除 chroot
+rebootingdialogbody	设备正在重启。
+rebootingdialogtitle	正在重启设备…
+reloadMAC	重新读取 MAC
+removekalichrootbutton	删除 Chroot
+resetMAC	重置 MAC
+reset_mac	重置 wlan0 的 MAC 地址
+reset_usb	重置 USB
+rootdialogposbutton	重试
+rootdialogtitle	缺少 root/busybox
+searchsploit_searchbar	搜索漏洞利用
+searchview_clear_text_content_description	清除文本
+settings_bootanimation_path	未找到开机动画路径
+settings_bootanimation_path_not_found	未找到开机动画路径
+settings_selinux_disabled	SELinux 已禁用
+settings_selinux_is_disabled	SELinux 已禁用
+settings_selinux_permissive	设为宽容模式
+settings_set_enforcing	设为强制模式
+settings_set_to_enforcing	设为强制模式
+settings_set_to_permissive	设为宽容模式
+settings_string_set_to_enforcing	设为强制模式
+shellshock_command	Shellshock 命令
+source	编辑源
+start_badusb	开始 BadUSB 攻击
+start_mana	启动 mana
+startingdownload	开始下载，请稍候…
+statusText	状态：
+stop_badusb	停止 BadUSB 攻击
+stop_kismet	停止 Kismet
+stop_mana	停止 mana
+switch_gps_provider	Android GPS 提供器
+switch_gpsd	chroot 内的 GPSD
+switch_nexmon	Nexmon 支持
+terminal_copy_selected	复制选中行
+terminal_hint_enter_command	输入命令
+terminal_initial_command	初始命令
+terminal_initial_command_enable	启用初始命令
+terminal_initial_command_icon_desc	初始命令
+terminal_initial_command_saved	初始命令已保存
+terminal_send_command_desc	发送命令
+terminal_setup_setting_up	正在配置…
+terminal_setup_title	终端设置
+terminal_stop_sessions	停止会话
+terminal_theme_picker_title	终端主题
+thechroottitle	Kali chroot
+theme_classic_dark	经典深色
+theme_high_contrast	高对比度
+theme_kali_linux	Kali Linux
+theme_one_dark	One Dark
+theme_solarized_dark	Solarized 深色
+theme_solarized_light	Solarized 浅色
+toastForNoBusybox	糟糕！NetHunter 找不到 busybox！
+toast_error_permissions	NetHunter 应用没有发送到 NetHunter 的权限
+toast_input_error_launcher	参数无效！
+toast_install_terminal	启动失败，请安装 Android 终端！
+toastchrootmountedwarning	Kali chroot 仍处于挂载状态且未删除，请再次重启。
+toastdeletedchroot	Kali chroot 已删除。
+toastdeletingchroot	正在删除 Kali chroot…
+toastmigratedchroot	Kali chroot 已迁移。
+toastmigratingchroot	正在迁移 Kali chroot…
+turn_off_external_wifi	关闭外置无线网卡
+type_the_full_path_of_your_kali_chroot_tarball_file	请输入 Kali Chroot 压缩包的完整路径：
+unwritablestorageerror	没有可写位置，请确认外置存储已挂载。
+unzippinganduntarring	正在解压…
+unzippinguntarringdone	解压完成。
+update_kali_chroot	更新 Kali chroot
+usb_full_path_db_restore	要恢复的数据库文件完整路径：
+usb_full_path_db_save	要保存数据库的完整路径：
+usb_linux_file_cd_storage_gadget	Linux 文件-CD/存储 gadget（内核默认）
+usb_no_image_mounted	未挂载任何镜像。
+usb_no_usb_function_enabled	未启用任何 USB 功能
+usbarsenal_current_usb_state	当前 USB 状态：
+usbarsenal_enabledfunctions	当前已启用的 USB 功能：
+usbarsenal_full_db_path_restore	要恢复的数据库文件完整路径：
+usbarsenal_full_db_path_save	要保存数据库的完整路径：
+usbarsenal_header	USB 功能选择器
+usbarsenal_imagemounter_header	镜像挂载
+usbarsenal_linux_file_cd_store_gadget	Linux 文件-CD/存储 gadget（内核默认）
+usbarsenal_networktethering_header	USB 网络共享
+usbarsenal_no_image_mounted	未挂载任何镜像。
+usbarsenal_no_usb_function_enabled	未启用任何 USB 功能
+usbarsenal_nofunctionsenabled	当前没有启用的 USB 功能
+usbarsenal_usbexfiltration_header	USB 数据提取
+usbarsenal_usbexfiltration_open	打开 USB 数据提取
+vnc_active_sessions	活动会话：
+vnc_add_new_kali_user	添加 Kali 用户
+vnc_delay_time	延迟时间
+vnc_device_resolution_for_hdmi	HDMI 设备分辨率
+vnc_disable_audio	禁用音频
+vnc_disable_audio2	禁用音频
+vnc_display_text	显示：
+vnc_enable_at_boot	开机自启
+vnc_enable_audio	启用音频
+vnc_enable_audio2	启用音频
+vnc_enable_audio_button	启用音频
+vnc_hide_advanced_settings	隐藏高级设置
+vnc_hide_advanced_settings2	隐藏高级设置
+vnc_immersive_mode	沉浸模式
+vnc_kex_server_resolution_optional	KEX 服务器分辨率（可选）
+vnc_kex_server_status	KeX 服务器状态：
+vnc_localhost_only	仅本机
+vnc_manage_kali_users	管理 Kali 用户
+vnc_new_resolution	新分辨率
+vnc_new_resolution_button	新分辨率
+vnc_open_kex_client	打开 KEX 客户端
+vnc_remove_selected_kali_user	删除选中的 Kali 用户
+vnc_remove_selected_resolution	删除选中的分辨率
+vnc_remove_selected_resolution_button	删除选中的分辨率
+vnc_setup_local_server	配置本地服务器
+vnc_show_advanced_settings	显示高级设置
+vnc_show_advanced_settings_button	显示高级设置
+vnc_start_delay_checkbox	启动延迟
+vnc_start_server_button	启动服务器
+vnc_stop_server_button	停止服务器
+vnc_user_text	用户：
+vnc_watch_sessions	会话：
+vnc_watch_status	状态：
+wearhunter_apk_path_hint	APK 路径
+wearhunter_interactive_bootkali	NetHunter 手表交互 Shell
+wearhunter_watch_ip_hint	手表 IP
+wearhunter_watch_port_hint	手表端口
+wearhunter_watch_text_hint	向手表发送文本
+wp3_ap_mode_not_supported	不支持
+wp3_not_supported	不支持
+wps_custom_pin	自定义 PIN
+wps_delay2	延迟：
+wps_launch_attack	发起攻击
+wps_online_bruteforce	在线爆破
+wps_pin	PIN：
+wps_pixie_dust	Pixie Dust
+wps_pixie_force	Pixie 强制
+wps_reset_interface	重置接口
+wps_wireless_interface	无线接口：
+wps_wps_button	WPS 按钮
+drawertitlenethunter	首页
+drawertitlesettings	设置
+drawertitlekernel	内核
+drawertitlemodules	模块
+drawertitleterminal	终端

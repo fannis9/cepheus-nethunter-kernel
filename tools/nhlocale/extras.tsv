@@ -1,0 +1,22 @@
+Root Status	Root 状态
+HID Status	HID 状态
+CAN Status	CAN 状态
+Network Interface Status	网络接口状态
+Refresh	刷新
+Add	添加
+Delete	删除
+Move	移动
+Edit	编辑
+Settings	设置
+Modules	模块
+Kernel	内核
+Home	首页
+You can ADD, DELETE, MOVE, SEARCH, BACKUP, RESTORE and RESET your custom command item. You can also long click on the item label to EDIT the item.	你可以对自定义命令进行 添加、删除、移动、搜索、备份、恢复、重置。长按项目名称可编辑该条目。
+HID interface not found.	未找到 HID 接口。
+Please enable in USB Arsenal.	请在 USB 武器库中启用。
+CAN interface not found.	未找到 CAN 接口。
+Please enable in CARsenal.	请在 CARsenal 中启用。
+NetHunter Terminal is installed.	NetHunter 终端已安装。
+NetHunter Terminal is NOT installed.	NetHunter 终端未安装。
+Please tap title to run manually.	点击标题可手动运行。
+External IP	外部 IP

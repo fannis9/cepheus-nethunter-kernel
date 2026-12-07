@@ -159,3 +159,13 @@ magiskboot repack <原版 boot.img> new-boot.img
 ## 项目全流程
 
 完整的开发历程、踩坑记录与数据表见 [docs/项目全流程总结.md](docs/项目全流程总结.md)。
+
+---
+
+## 附属工具
+
+| 目录 | 内容 |
+|---|---|
+| `tools/nhlocale/` | NetHunter 中文界面方案（RRO 覆盖层 + Xposed 兜底） |
+| `docs/NHLocale.md` | 汉化方案完整说明：为什么不能重打包、两层架构、7 个坑、构建与回滚 |
+| `docs/项目全流程总结.md` | 从解锁到内核发布的全程记录 |
