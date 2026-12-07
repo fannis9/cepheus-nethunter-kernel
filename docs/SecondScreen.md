@@ -83,3 +83,51 @@ GNOME 不支持向外部合成器扩展虚拟输出。副屏上的窗口用 `DIS
 # 双击 AI 键
 mCurrentFocus=com.nhlocale.secondscreen/.ScreenActivity
 ```
+
+---
+
+## 8. 自动化（手机端零命令）
+
+电脑侧两个**用户级 systemd 服务**，登录即启动，不装驱动、不改系统配置：
+
+| 单元 | 作用 |
+|---|---|
+| `mi9-second-screen.service` | `oneshot`，启动 Xvfb + openbox + x11vnc + noVNC |
+| `mi9-usb-watch.service` | 常驻，每 3 秒检查手机是否在 adb 中，自动补 `adb reverse` |
+
+安装：
+
+```bash
+cp mi9-second-screen.service mi9-usb-watch.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now mi9-second-screen.service mi9-usb-watch.service
+```
+
+卸载：
+
+```bash
+systemctl --user disable --now mi9-second-screen.service mi9-usb-watch.service
+rm ~/.config/systemd/user/mi9-{second-screen,usb-watch}.service
+```
+
+### 现在的使用方式
+
+```
+插上数据线 → 手机双击 AI 键 → 副屏出现
+```
+
+不需要在电脑上敲任何命令。拔插线、手机重启、`adb kill-server` 之后，
+守护进程会在 3 秒内自动重建转发（实测通过）。
+
+### 验证记录
+
+```
+systemctl --user is-active mi9-second-screen.service mi9-usb-watch.service
+active
+active
+
+adb kill-server → 8 秒后
+UsbFfs tcp:6080 tcp:6080
+UsbFfs tcp:5902 tcp:5902
+日志: 2026-12-07 22:55:18 已建立 USB 转发
+```

@@ -1,0 +1,12 @@
+[Unit]
+Description=Mi 9 副屏（Xvfb + x11vnc + noVNC）
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/home/fannis/.local/share/mi9-second-screen/second-screen.sh start
+ExecStop=/home/fannis/.local/share/mi9-second-screen/second-screen.sh stop
+
+[Install]
+WantedBy=default.target

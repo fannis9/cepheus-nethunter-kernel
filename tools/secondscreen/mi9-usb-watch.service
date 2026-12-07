@@ -1,0 +1,12 @@
+[Unit]
+Description=Mi 9 USB 转发守护（自动 adb reverse）
+After=mi9-second-screen.service
+
+[Service]
+Type=simple
+ExecStart=/home/fannis/.local/share/mi9-second-screen/usb-watch.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
