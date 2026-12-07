@@ -246,3 +246,14 @@ Ctrl  Alt  ⊞  Esc  ← ↑ ↓ →  [————空格————]
 按返回键 → mCurrentFocus=app.lawnchair（已退出）
          → usb-mode.sh status: 当前模式 adb，HID 未启用
 ```
+
+---
+
+## 16. v2.5：方向键与空格调换
+
+```
+调整前：Ctrl  Alt  ⊞  Esc  ← ↑ ↓ →  [—空格—]
+调整后：Ctrl  Alt  ⊞  Esc  [—空格—]  ← ↑ ↓ →
+```
+
+空格移到 Esc 右侧（权重 5.4），方向键集中到右下角。左手够修饰键、右手拇指够方向键，接近实体键盘习惯。

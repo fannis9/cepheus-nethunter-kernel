@@ -87,11 +87,11 @@ public class KbdActivity extends Activity {
         btnAlt  = addKey(r5, "Alt",  -4, C_MOD, 1.1f, 0);
         btnGui  = addKey(r5, "⊞",    -6, C_MOD, 1.1f, 0);
         addKey(r5, "Esc", 0x29, C_ESC, 1.1f, 0);
+        addKey(r5, "␣", 0x2c, C_LET, 5.4f, 0);
         addKey(r5, "←", 0x50, C_SYM, 0.9f, 0);
         addKey(r5, "↑", 0x52, C_SYM, 0.9f, 0);
         addKey(r5, "↓", 0x51, C_SYM, 0.9f, 0);
         addKey(r5, "→", 0x4f, C_SYM, 0.9f, 0);
-        addKey(r5, "␣", 0x2c, C_LET, 5.4f, 0);
 
 
         setContentView(root);
