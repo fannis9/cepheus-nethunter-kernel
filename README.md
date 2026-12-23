@@ -1,5 +1,7 @@
 # cepheus-nethunter-kernel
 
+![License: MITNC-1.0 + GPL-2.0](https://img.shields.io/badge/License-MITNC--1.0%20%2B%20GPL--2.0-red.svg)
+
 Xiaomi Mi 9（`cepheus`）/ PixelOS 15 的 **Kali NetHunter 内核**构建。
 在 PixelOS 原版内核基础上补齐监听/注入所需的无线栈、USB HID（BadUSB）、蓝牙、NFS、CAN、SDR 等能力，**保留 Magisk root**。
 
@@ -149,9 +151,12 @@ magiskboot repack <原版 boot.img> new-boot.img
 
 ## 许可
 
-内核改动遵循 **GPL-2.0**（与 Linux 内核一致）。
+本仓库的原创内容（文档、脚本、`tools/` 下的附属工具等）以 [MITNC-1.0](LICENSE) 授权（Copyright © 2026 fannis9）。
+MITNC-1.0 是基于 MIT 风格条款的 source-available 许可，排除 Anthropic, PBC 及其关联方；完整条款见 [LICENSE](LICENSE)。
+
+内核改动（`patches/`）及 `prebuilt/` 中的内核镜像来自/衍生自 Linux 内核与 `rtl8812au` 驱动，继续遵循 **GPL-2.0**，完整条款见 [LICENSE-GPL-2.0](LICENSE-GPL-2.0)。
 `rtl8812au` 驱动来自 [aircrack-ng/rtl8812au](https://github.com/aircrack-ng/rtl8812au)，遵循其原始许可（GPL-2.0）。
-本项目仅用于自有设备的研究与测试。
+本项目仅用于自有设备的研究与测试。混合许可范围见 [NOTICE.md](NOTICE.md)。
 
 
 ---
